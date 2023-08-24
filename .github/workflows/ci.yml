@@ -11,6 +11,8 @@ jobs:
     name: Linter
     runs-on: ubuntu-latest
     steps:
+      - name: Collect Workflow Telemetry
+        uses: runforesight/workflow-telemetry-action@v1
       - name: Checkout
         uses: actions/checkout@v2
         with:
@@ -40,6 +42,8 @@ jobs:
         os: [windows-2019, ubuntu-20.04]
     
     steps:
+      - name: Collect Workflow Telemetry
+        uses: runforesight/workflow-telemetry-action@v1    
       - name: Checkout
         uses: actions/checkout@v2
 
@@ -65,6 +69,8 @@ jobs:
       # Environment URL can be dynamic
       url: https://${{ env.BASE_URL }}.test.company
     steps:
+      - name: Collect Workflow Telemetry
+        uses: runforesight/workflow-telemetry-action@v1    
       - name: Checkout
         uses: actions/checkout@v2
       
